@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 
 import * as z from "zod";
 import { transcoderOneRegistry } from './registry.js';
@@ -128,10 +135,7 @@ export const CreateTranscodeFileBodySchema = z.object({
 	description: 'Create Transcoder ONE file job request schema'
 });
 export type CreateTranscodeFileBody = z.infer<typeof CreateTranscodeFileBodySchema>;
-/** @deprecated Use CreateTranscodeFileBodySchema. */
-export const CreateTranscodeFileRequestSchema = CreateTranscodeFileBodySchema;
-/** @deprecated Use CreateTranscodeFileBody. */
-export type CreateTranscodeFileRequest = CreateTranscodeFileBody;
+
 export const CreateTranscodeImageBodySchema = z.object({
 	'@type': z.literal('CreateTranscodeImageRequest')
 		.describe('Type of the Create Transcoder ONE image request'),
@@ -142,10 +146,7 @@ export const CreateTranscodeImageBodySchema = z.object({
 	description: 'Create Transcoder ONE image job request schema'
 });
 export type CreateTranscodeImageBody = z.infer<typeof CreateTranscodeImageBodySchema>;
-/** @deprecated Use CreateTranscodeImageBodySchema. */
-export const CreateTranscodeImageRequestSchema = CreateTranscodeImageBodySchema;
-/** @deprecated Use CreateTranscodeImageBody. */
-export type CreateTranscodeImageRequest = CreateTranscodeImageBody;
+
 export const CreateTranscodeTextureBodySchema = z.object({
 	'@type': z.literal('CreateTranscodeTextureRequest')
 		.describe('Type of the Create Transcoder ONE texture request'),
@@ -156,10 +157,7 @@ export const CreateTranscodeTextureBodySchema = z.object({
 	description: 'Create Transcoder ONE texture job request schema'
 });
 export type CreateTranscodeTextureBody = z.infer<typeof CreateTranscodeTextureBodySchema>;
-/** @deprecated Use CreateTranscodeTextureBodySchema. */
-export const CreateTranscodeTextureRequestSchema = CreateTranscodeTextureBodySchema;
-/** @deprecated Use CreateTranscodeTextureBody. */
-export type CreateTranscodeTextureRequest = CreateTranscodeTextureBody;
+
 export const CreateTranscodeVideoBodySchema = z.object({
 	'@type': z.literal('CreateTranscodeVideoRequest')
 		.describe('Type of the Create Transcoder ONE video request'),
@@ -170,10 +168,6 @@ export const CreateTranscodeVideoBodySchema = z.object({
 	description: 'Create Transcoder ONE video job request schema'
 });
 export type CreateTranscodeVideoBody = z.infer<typeof CreateTranscodeVideoBodySchema>;
-/** @deprecated Use CreateTranscodeVideoBodySchema. */
-export const CreateTranscodeVideoRequestSchema = CreateTranscodeVideoBodySchema;
-/** @deprecated Use CreateTranscodeVideoBody. */
-export type CreateTranscodeVideoRequest = CreateTranscodeVideoBody;
 
 export const CreateTranscodeResponseSchema = TranscodeResponseSchema.extend({
 	'@type': z.literal('CreateTranscodeResponse')
@@ -209,7 +203,9 @@ export const TranscoderOneResponseSchema = z.union([
 export type TranscoderOneResponse = z.infer<typeof TranscoderOneResponseSchema>;
 // #endregion
 
-export const GetJobStatusQuerySchema = z.object({ id: z.array(z.string()).optional() }).register(transcoderOneRegistry, {
+export const GetJobStatusQuerySchema = z.object({
+	job_id: z.array(z.string()).optional(),
+}).register(transcoderOneRegistry, {
 	id: 'GetJobStatusQuerySchema',
 	description: 'GetJobStatusQuery schema',
 });

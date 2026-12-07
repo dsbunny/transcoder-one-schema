@@ -1,4 +1,8 @@
 # Changelog
+## v8.0.18
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+
 ## v7.0.17
 - Add `@type` fields to all schemas to enable discovery.
 - Split `S3Target.url` into `read_url` and `write_url` to enabled retrieval of `ETag` and `x-amz-version-id` of existing objects to prevent overwriting with the same content.

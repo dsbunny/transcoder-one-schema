@@ -234,7 +234,7 @@ export declare const GetJobStatusCreatedResponseSchema: z.ZodObject<{
     status: z.ZodLiteral<"created">;
     progress: z.ZodOptional<z.ZodObject<{
         '@type': z.ZodLiteral<"TranscodeProgress">;
-        lengthComputable: z.ZodBoolean;
+        length_computable: z.ZodBoolean;
         loaded: z.ZodNumber;
         total: z.ZodNullable<z.ZodNumber>;
     }, z.core.$strip>>;
@@ -458,7 +458,7 @@ export declare const GetJobStatusResponseSchema: z.ZodUnion<readonly [z.ZodObjec
     status: z.ZodLiteral<"created">;
     progress: z.ZodOptional<z.ZodObject<{
         '@type': z.ZodLiteral<"TranscodeProgress">;
-        lengthComputable: z.ZodBoolean;
+        length_computable: z.ZodBoolean;
         loaded: z.ZodNumber;
         total: z.ZodNullable<z.ZodNumber>;
     }, z.core.$strip>>;
@@ -529,73 +529,6 @@ export declare const CreateTranscodeFileBodySchema: z.ZodObject<{
     }, z.core.$strip>], "@type">;
 }, z.core.$strip>;
 export type CreateTranscodeFileBody = z.infer<typeof CreateTranscodeFileBodySchema>;
-/** @deprecated Use CreateTranscodeFileBodySchema. */
-export declare const CreateTranscodeFileRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateTranscodeFileRequest">;
-    file_request: z.ZodDiscriminatedUnion<[z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodeMetadataRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneMetadataOutput">;
-            metadata: z.ZodObject<{
-                '@type': z.ZodLiteral<"S3Target">;
-                content_type: z.ZodString;
-                s3_uri: z.ZodString;
-                s3_filename: z.ZodString;
-                read_url: z.ZodURL;
-                write_url: z.ZodURL;
-            }, z.core.$strip>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodePosterRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOnePosterOutput">;
-            poster: z.ZodArray<z.ZodObject<{
-                '@type': z.ZodLiteral<"OnePosterOutput">;
-                quality: z.ZodEnum<{
-                    medium: "medium";
-                    high: "high";
-                    sample: "sample";
-                }>;
-                poster: z.ZodObject<{
-                    '@type': z.ZodLiteral<"S3Target">;
-                    content_type: z.ZodString;
-                    s3_uri: z.ZodString;
-                    s3_filename: z.ZodString;
-                    read_url: z.ZodURL;
-                    write_url: z.ZodURL;
-                }, z.core.$strip>;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
-    }, z.core.$strip>], "@type">;
-}, z.core.$strip>;
-/** @deprecated Use CreateTranscodeFileBody. */
-export type CreateTranscodeFileRequest = CreateTranscodeFileBody;
 export declare const CreateTranscodeImageBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateTranscodeImageRequest">;
     image_request: z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -661,73 +594,6 @@ export declare const CreateTranscodeImageBodySchema: z.ZodObject<{
     }, z.core.$strip>], "@type">;
 }, z.core.$strip>;
 export type CreateTranscodeImageBody = z.infer<typeof CreateTranscodeImageBodySchema>;
-/** @deprecated Use CreateTranscodeImageBodySchema. */
-export declare const CreateTranscodeImageRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateTranscodeImageRequest">;
-    image_request: z.ZodDiscriminatedUnion<[z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodeMetadataRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneMetadataOutput">;
-            metadata: z.ZodObject<{
-                '@type': z.ZodLiteral<"S3Target">;
-                content_type: z.ZodString;
-                s3_uri: z.ZodString;
-                s3_filename: z.ZodString;
-                read_url: z.ZodURL;
-                write_url: z.ZodURL;
-            }, z.core.$strip>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodePosterRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOnePosterOutput">;
-            poster: z.ZodArray<z.ZodObject<{
-                '@type': z.ZodLiteral<"OnePosterOutput">;
-                quality: z.ZodEnum<{
-                    medium: "medium";
-                    high: "high";
-                    sample: "sample";
-                }>;
-                poster: z.ZodObject<{
-                    '@type': z.ZodLiteral<"S3Target">;
-                    content_type: z.ZodString;
-                    s3_uri: z.ZodString;
-                    s3_filename: z.ZodString;
-                    read_url: z.ZodURL;
-                    write_url: z.ZodURL;
-                }, z.core.$strip>;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
-    }, z.core.$strip>], "@type">;
-}, z.core.$strip>;
-/** @deprecated Use CreateTranscodeImageBody. */
-export type CreateTranscodeImageRequest = CreateTranscodeImageBody;
 export declare const CreateTranscodeTextureBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateTranscodeTextureRequest">;
     texture_request: z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -793,73 +659,6 @@ export declare const CreateTranscodeTextureBodySchema: z.ZodObject<{
     }, z.core.$strip>], "@type">;
 }, z.core.$strip>;
 export type CreateTranscodeTextureBody = z.infer<typeof CreateTranscodeTextureBodySchema>;
-/** @deprecated Use CreateTranscodeTextureBodySchema. */
-export declare const CreateTranscodeTextureRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateTranscodeTextureRequest">;
-    texture_request: z.ZodDiscriminatedUnion<[z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodeMetadataRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneMetadataOutput">;
-            metadata: z.ZodObject<{
-                '@type': z.ZodLiteral<"S3Target">;
-                content_type: z.ZodString;
-                s3_uri: z.ZodString;
-                s3_filename: z.ZodString;
-                read_url: z.ZodURL;
-                write_url: z.ZodURL;
-            }, z.core.$strip>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodePosterRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOnePosterOutput">;
-            poster: z.ZodArray<z.ZodObject<{
-                '@type': z.ZodLiteral<"OnePosterOutput">;
-                quality: z.ZodEnum<{
-                    medium: "medium";
-                    high: "high";
-                    sample: "sample";
-                }>;
-                poster: z.ZodObject<{
-                    '@type': z.ZodLiteral<"S3Target">;
-                    content_type: z.ZodString;
-                    s3_uri: z.ZodString;
-                    s3_filename: z.ZodString;
-                    read_url: z.ZodURL;
-                    write_url: z.ZodURL;
-                }, z.core.$strip>;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
-    }, z.core.$strip>], "@type">;
-}, z.core.$strip>;
-/** @deprecated Use CreateTranscodeTextureBody. */
-export type CreateTranscodeTextureRequest = CreateTranscodeTextureBody;
 export declare const CreateTranscodeVideoBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateTranscodeVideoRequest">;
     video_request: z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -1044,192 +843,6 @@ export declare const CreateTranscodeVideoBodySchema: z.ZodObject<{
     }, z.core.$strip>], "@type">;
 }, z.core.$strip>;
 export type CreateTranscodeVideoBody = z.infer<typeof CreateTranscodeVideoBodySchema>;
-/** @deprecated Use CreateTranscodeVideoBodySchema. */
-export declare const CreateTranscodeVideoRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreateTranscodeVideoRequest">;
-    video_request: z.ZodDiscriminatedUnion<[z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodeMetadataRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneMetadataOutput">;
-            metadata: z.ZodObject<{
-                '@type': z.ZodLiteral<"S3Target">;
-                content_type: z.ZodString;
-                s3_uri: z.ZodString;
-                s3_filename: z.ZodString;
-                read_url: z.ZodURL;
-                write_url: z.ZodURL;
-            }, z.core.$strip>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodePosterRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOnePosterOutput">;
-            poster: z.ZodArray<z.ZodObject<{
-                '@type': z.ZodLiteral<"OnePosterOutput">;
-                quality: z.ZodEnum<{
-                    medium: "medium";
-                    high: "high";
-                    sample: "sample";
-                }>;
-                poster: z.ZodObject<{
-                    '@type': z.ZodLiteral<"S3Target">;
-                    content_type: z.ZodString;
-                    s3_uri: z.ZodString;
-                    s3_filename: z.ZodString;
-                    read_url: z.ZodURL;
-                    write_url: z.ZodURL;
-                }, z.core.$strip>;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodeAnimatedPosterRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneAnimatedPosterOutput">;
-            animated_poster: z.ZodObject<{
-                '@type': z.ZodLiteral<"S3Target">;
-                content_type: z.ZodString;
-                s3_uri: z.ZodString;
-                s3_filename: z.ZodString;
-                read_url: z.ZodURL;
-                write_url: z.ZodURL;
-            }, z.core.$strip>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodePosterSeriesRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOnePosterSeriesOutput">;
-            poster_series: z.ZodArray<z.ZodObject<{
-                quality: z.ZodEnum<{
-                    medium: "medium";
-                    high: "high";
-                    sample: "sample";
-                }>;
-                poster: z.ZodObject<{
-                    '@type': z.ZodLiteral<"S3Target">;
-                    content_type: z.ZodString;
-                    s3_uri: z.ZodString;
-                    s3_filename: z.ZodString;
-                    read_url: z.ZodURL;
-                    write_url: z.ZodURL;
-                }, z.core.$strip>;
-                '@type': z.ZodLiteral<"OnePosterOutputWithIndex">;
-                index: z.ZodNumber;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodeTileSeriesRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneTileSeriesOutput">;
-            tile_series: z.ZodObject<{
-                fields: z.ZodRecord<z.ZodString, z.ZodString>;
-                quality: z.ZodEnum<{
-                    low: "low";
-                }>;
-                content_type: z.ZodString;
-                s3_base_uri: z.ZodString;
-                s3_bucket_url: z.ZodURL;
-                s3_filename_format: z.ZodString;
-                metadata_s3_filename: z.ZodString;
-                metadata_s3_uri: z.ZodString;
-                metadata_url: z.ZodURL;
-                metadata_content_type: z.ZodString;
-            }, z.core.$strip>;
-        }, z.core.$strip>;
-    }, z.core.$strip>, z.ZodObject<{
-        reference_id: z.ZodString;
-        input: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOneInput">;
-            url: z.ZodURL;
-            expires: z.ZodISODateTime;
-            s3_uri: z.ZodString;
-            s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
-            s3_filename: z.ZodString;
-            content_type: z.ZodString;
-            content_length: z.ZodNumber;
-        }, z.core.$strip>;
-        client_request_token: z.ZodOptional<z.ZodString>;
-        '@type': z.ZodLiteral<"TranscodePrevueRequest">;
-        output: z.ZodObject<{
-            '@type': z.ZodLiteral<"TranscoderOnePrevueOutput">;
-            prevue: z.ZodObject<{
-                '@type': z.ZodLiteral<"S3Target">;
-                content_type: z.ZodString;
-                s3_uri: z.ZodString;
-                s3_filename: z.ZodString;
-                read_url: z.ZodURL;
-                write_url: z.ZodURL;
-            }, z.core.$strip>;
-        }, z.core.$strip>;
-    }, z.core.$strip>], "@type">;
-}, z.core.$strip>;
-/** @deprecated Use CreateTranscodeVideoBody. */
-export type CreateTranscodeVideoRequest = CreateTranscodeVideoBody;
 export declare const CreateTranscodeResponseSchema: z.ZodObject<{
     job_id: z.ZodUUID;
     reference_id: z.ZodString;
@@ -1830,7 +1443,7 @@ export declare const TranscoderOneResponseSchema: z.ZodUnion<readonly [z.ZodArra
     status: z.ZodLiteral<"created">;
     progress: z.ZodOptional<z.ZodObject<{
         '@type': z.ZodLiteral<"TranscodeProgress">;
-        lengthComputable: z.ZodBoolean;
+        length_computable: z.ZodBoolean;
         loaded: z.ZodNumber;
         total: z.ZodNullable<z.ZodNumber>;
     }, z.core.$strip>>;
@@ -1848,7 +1461,7 @@ export declare const TranscoderOneResponseSchema: z.ZodUnion<readonly [z.ZodArra
 }, z.core.$strip>]>;
 export type TranscoderOneResponse = z.infer<typeof TranscoderOneResponseSchema>;
 export declare const GetJobStatusQuerySchema: z.ZodObject<{
-    id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    job_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 export type GetJobStatusQuery = z.infer<typeof GetJobStatusQuerySchema>;
 //# sourceMappingURL=api.schema.d.ts.map
