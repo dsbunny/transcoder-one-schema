@@ -1,4 +1,8 @@
 # Changelog
+## v9.0.19
+- Add optional `S3Target.create_multipart_upload_url` for obtaining multipart upload callbacks.
+- Rename `S3Target.read_url` and `S3Target.write_url` to `head_object_url` and `put_object_url`. Existing requests and queued tasks must use the new names.
+
 ## v8.0.18
 - Convert query and path parameters to follow snake_case.
 - Remove deprecated schemas.

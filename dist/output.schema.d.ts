@@ -6,8 +6,9 @@ export declare const TranscoderOneMetadataOutputSchema: z.ZodObject<{
         content_type: z.ZodString;
         s3_uri: z.ZodString;
         s3_filename: z.ZodString;
-        read_url: z.ZodURL;
-        write_url: z.ZodURL;
+        head_object_url: z.ZodURL;
+        put_object_url: z.ZodURL;
+        create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type TranscoderOneMetadataOutput = z.infer<typeof TranscoderOneMetadataOutputSchema>;
@@ -23,8 +24,9 @@ export declare const OnePosterOutputSchema: z.ZodObject<{
         content_type: z.ZodString;
         s3_uri: z.ZodString;
         s3_filename: z.ZodString;
-        read_url: z.ZodURL;
-        write_url: z.ZodURL;
+        head_object_url: z.ZodURL;
+        put_object_url: z.ZodURL;
+        create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type OnePosterOutput = z.infer<typeof OnePosterOutputSchema>;
@@ -42,8 +44,9 @@ export declare const TranscoderOnePosterOutputSchema: z.ZodObject<{
             content_type: z.ZodString;
             s3_uri: z.ZodString;
             s3_filename: z.ZodString;
-            read_url: z.ZodURL;
-            write_url: z.ZodURL;
+            head_object_url: z.ZodURL;
+            put_object_url: z.ZodURL;
+            create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
         }, z.core.$strip>;
     }, z.core.$strip>>;
 }, z.core.$strip>;
@@ -55,8 +58,9 @@ export declare const TranscoderOneAnimatedPosterOutputSchema: z.ZodObject<{
         content_type: z.ZodString;
         s3_uri: z.ZodString;
         s3_filename: z.ZodString;
-        read_url: z.ZodURL;
-        write_url: z.ZodURL;
+        head_object_url: z.ZodURL;
+        put_object_url: z.ZodURL;
+        create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type TranscoderOneAnimatedPosterOutput = z.infer<typeof TranscoderOneAnimatedPosterOutputSchema>;
@@ -71,8 +75,9 @@ export declare const OnePosterOutputWithIndexSchema: z.ZodObject<{
         content_type: z.ZodString;
         s3_uri: z.ZodString;
         s3_filename: z.ZodString;
-        read_url: z.ZodURL;
-        write_url: z.ZodURL;
+        head_object_url: z.ZodURL;
+        put_object_url: z.ZodURL;
+        create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
     }, z.core.$strip>;
     '@type': z.ZodLiteral<"OnePosterOutputWithIndex">;
     index: z.ZodNumber;
@@ -91,8 +96,9 @@ export declare const TranscoderOnePosterSeriesOutputSchema: z.ZodObject<{
             content_type: z.ZodString;
             s3_uri: z.ZodString;
             s3_filename: z.ZodString;
-            read_url: z.ZodURL;
-            write_url: z.ZodURL;
+            head_object_url: z.ZodURL;
+            put_object_url: z.ZodURL;
+            create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
         }, z.core.$strip>;
         '@type': z.ZodLiteral<"OnePosterOutputWithIndex">;
         index: z.ZodNumber;
@@ -124,8 +130,9 @@ export declare const TranscoderOnePrevueOutputSchema: z.ZodObject<{
         content_type: z.ZodString;
         s3_uri: z.ZodString;
         s3_filename: z.ZodString;
-        read_url: z.ZodURL;
-        write_url: z.ZodURL;
+        head_object_url: z.ZodURL;
+        put_object_url: z.ZodURL;
+        create_multipart_upload_url: z.ZodOptional<z.ZodURL>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type TranscoderOnePrevueOutput = z.infer<typeof TranscoderOnePrevueOutputSchema>;
@@ -143,7 +150,12 @@ export declare const TranscoderOneOutputSchema: z.ZodObject<{
             s3_uri: z.ZodString;
             s3_version_id: z.ZodString;
             s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
+            s3_parts: z.ZodArray<z.ZodObject<{
+                "@type": z.ZodLiteral<"S3Part">;
+                part_number: z.ZodNumber;
+                etag: z.ZodString;
+                size: z.ZodNumber;
+            }, z.core.$strip>>;
         }, z.core.$strip>;
         tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
         '@type': z.ZodLiteral<"MetadataMetadata">;
@@ -165,7 +177,12 @@ export declare const TranscoderOneOutputSchema: z.ZodObject<{
                 s3_uri: z.ZodString;
                 s3_version_id: z.ZodString;
                 s3_etag: z.ZodString;
-                s3_parts: z.ZodArray<z.ZodNumber>;
+                s3_parts: z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"S3Part">;
+                    part_number: z.ZodNumber;
+                    etag: z.ZodString;
+                    size: z.ZodNumber;
+                }, z.core.$strip>>;
             }, z.core.$strip>;
             tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
             "@type": z.ZodLiteral<"PosterMetadataEntry">;
@@ -201,7 +218,12 @@ export declare const TranscoderOneOutputSchema: z.ZodObject<{
                 s3_uri: z.ZodString;
                 s3_version_id: z.ZodString;
                 s3_etag: z.ZodString;
-                s3_parts: z.ZodArray<z.ZodNumber>;
+                s3_parts: z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"S3Part">;
+                    part_number: z.ZodNumber;
+                    etag: z.ZodString;
+                    size: z.ZodNumber;
+                }, z.core.$strip>>;
             }, z.core.$strip>;
             tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
             "@type": z.ZodLiteral<"AnimatedPosterMetadataEntry">;
@@ -228,7 +250,12 @@ export declare const TranscoderOneOutputSchema: z.ZodObject<{
                 s3_uri: z.ZodString;
                 s3_version_id: z.ZodString;
                 s3_etag: z.ZodString;
-                s3_parts: z.ZodArray<z.ZodNumber>;
+                s3_parts: z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"S3Part">;
+                    part_number: z.ZodNumber;
+                    etag: z.ZodString;
+                    size: z.ZodNumber;
+                }, z.core.$strip>>;
             }, z.core.$strip>;
             tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
             "@type": z.ZodLiteral<"PosterSeriesMetadataEntry">;
@@ -262,7 +289,12 @@ export declare const TranscoderOneOutputSchema: z.ZodObject<{
             s3_uri: z.ZodString;
             s3_version_id: z.ZodString;
             s3_etag: z.ZodString;
-            s3_parts: z.ZodArray<z.ZodNumber>;
+            s3_parts: z.ZodArray<z.ZodObject<{
+                "@type": z.ZodLiteral<"S3Part">;
+                part_number: z.ZodNumber;
+                etag: z.ZodString;
+                size: z.ZodNumber;
+            }, z.core.$strip>>;
         }, z.core.$strip>;
         tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
         '@type': z.ZodLiteral<"TileSeriesMetadataMetadata">;
@@ -284,7 +316,12 @@ export declare const TranscoderOneOutputSchema: z.ZodObject<{
                 s3_uri: z.ZodString;
                 s3_version_id: z.ZodString;
                 s3_etag: z.ZodString;
-                s3_parts: z.ZodArray<z.ZodNumber>;
+                s3_parts: z.ZodArray<z.ZodObject<{
+                    "@type": z.ZodLiteral<"S3Part">;
+                    part_number: z.ZodNumber;
+                    etag: z.ZodString;
+                    size: z.ZodNumber;
+                }, z.core.$strip>>;
             }, z.core.$strip>;
             tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
             "@type": z.ZodLiteral<"PrevueMetadataEntry">;

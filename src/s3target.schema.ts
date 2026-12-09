@@ -12,9 +12,11 @@ export const S3TargetSchema = z.object({
                 .describe('S3 URI of the target'),
         s3_filename: z.string().min(1).max(255)
                 .describe('Name of the target'),
-        read_url: z.url().min(20).max(2048)
+        head_object_url: z.url().min(20).max(2048)
                 .describe('Presigned HeadObject URL of the target for reading existing ETag and Version ID'),
-        write_url: z.url().min(20).max(2048)
+        put_object_url: z.url().min(20).max(2048)
                 .describe('Presigned PUTObject URL of the target'),
+        create_multipart_upload_url: z.url().min(20).max(16384).optional()
+                .describe('HMAC signed callback URL for creating a multipart upload'),
 });
 export type S3Target = z.infer<typeof S3TargetSchema>;
