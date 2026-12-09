@@ -22,13 +22,6 @@ export const TranscoderOnePingResponseSchema = z.object({
     description: 'Transcoder One ping response schema',
 });
 // #region Transcoder ONE
-export const GetJobStatusRequestSchema = z.object({
-    '@type': z.literal('GetJobStatusRequest')
-        .describe('Type of the Get Transcoder ONE Job Status request'),
-}).optional().register(transcoderOneRegistry, {
-    id: 'GetJobStatusRequestSchema',
-    description: 'Get Transcoder ONE Job Status request schema',
-});
 export const GetJobStatusErrorResponseSchema = z.object({
     '@type': z.literal('GetJobStatusErrorResponse')
         .describe('Type of the Get Transcoder ONE Job Status error response'),
@@ -144,14 +137,13 @@ export const CreateTranscodeResponseSchema = TranscodeResponseSchema.extend({
 });
 // #endregion
 // #region API
-export const TranscoderOneRequestSchema = z.union([
-    GetJobStatusRequestSchema,
+export const TranscoderOneBodySchema = z.union([
     CreateTranscodeFileBodySchema,
     CreateTranscodeImageBodySchema,
     CreateTranscodeTextureBodySchema,
     CreateTranscodeVideoBodySchema,
 ]).register(transcoderOneRegistry, {
-    id: 'TranscoderOneRequestSchema',
+    id: 'TranscoderOneBodySchema',
     description: 'Transcoder ONE job request schema'
 });
 export const TranscoderOneResponseSchema = z.union([
